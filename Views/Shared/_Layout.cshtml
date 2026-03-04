@@ -1,0 +1,34 @@
+﻿<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>@ViewData["Title"] - Rolezin</title>
+
+    <link rel="stylesheet" href="~/css/styles.css">
+    <script src="https://unpkg.com/phosphor-icons/web"></script>
+</head>
+
+<body>
+
+    <!-- SUA NAVBAR -->
+    <nav class="landing-nav glass-panel">
+        <div class="logo-container">
+            <i class="ph ph-sparkle text-primary text-2xl"></i>
+            <h1 class="logo-text">Role<span class="text-primary">zin</span></h1>
+        </div>
+
+        <div class="landing-nav-links">
+            <a href="#recursos" class="nav-item">Recursos</a>
+            <a href="#comunidade" class="nav-item">Comunidade</a>
+            <button class="btn btn-primary auth-trigger-btn">Entrar</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        @RenderBody()
+    </div>
+
+</body>
+</html>
