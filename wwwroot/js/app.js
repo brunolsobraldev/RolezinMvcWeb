@@ -82,18 +82,20 @@ document.addEventListener('DOMContentLoaded', () => {
                 landingPage.classList.remove('active');
                 landingPage.classList.add('hidden');
 
-                // Show Main App
-                mainAppWrapper.classList.remove('hidden');
-                // Small delay to allow CSS display:block to trigger before animating opacity
-                setTimeout(() => {
-                    mainAppWrapper.style.animation = 'fadeIn 0.6s ease-out forwards';
+                // Show Main App if present
+                if (mainAppWrapper) {
+                    mainAppWrapper.classList.remove('hidden');
+                    // Small delay to allow CSS display:block to trigger before animating opacity
+                    setTimeout(() => {
+                        mainAppWrapper.style.animation = 'fadeIn 0.6s ease-out forwards';
 
-                    // Initialize map if we load into it directly (unlikely, but safe)
-                    const activeNav = document.querySelector('.nav-item.active');
-                    if (activeNav && activeNav.dataset.view === 'map') {
-                        initMap();
-                    }
-                }, 50);
+                        // Initialize map if we load into it directly (unlikely, but safe)
+                        const activeNav = document.querySelector('.nav-item.active');
+                        if (activeNav && activeNav.dataset.view === 'map') {
+                            initMap();
+                        }
+                    }, 50);
+                }
             }, 500); // Wait for fade out
         }, 800);
     };
@@ -119,13 +121,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetId = this.getAttribute('href');
             const targetElement = document.querySelector(targetId);
             if (targetElement) {
-                // Determine scrolling container
-                const scrollContainer = document.querySelector('.landing-container');
+                // Calculate position relative to window
+                const topPos = targetElement.getBoundingClientRect().top + window.scrollY;
 
-                // Calculate position relative to container
-                const topPos = targetElement.getBoundingClientRect().top + scrollContainer.scrollTop - scrollContainer.getBoundingClientRect().top;
-
-                scrollContainer.scrollTo({
+                window.scrollTo({
                     top: topPos - 80, // 80px offset for sticky navbar
                     behavior: 'smooth'
                 });
@@ -228,22 +227,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Map Initialization (Leaflet)
     function initMap() {
+        const mapContainer = document.getElementById('map-container');
+        if (!mapContainer) return;
+
         if (!map) {
             // Default center: São Paulo (as an example for a big urban center)
             map = L.map('map-container').setView([-23.5505, -46.6333], 13);
 
-            // Using CartoDB Dark Matter tiles to match the dark theme
+            // Inicializando o visual do mapa (Tiles/Camadas)
+            // Aqui estamos consumindo o provedor de Mapas CARTO, usando o estilo 'Dark Matter' 
+            // que já vem pronto com cores escuras e neutras para combinar com o Dark Theme do nosso site.
+            // A API base por trás é do OpenStreetMap (código aberto).
             L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
                 subdomains: 'abcd',
                 maxZoom: 20
             }).addTo(map);
 
-            // Add some mock markers
+            // Adição de pins (marcadores) no mapa usando dados mockados
+            // Definimos as coordenadas (lat, lng), nome do local e emoji que aparecerá dentro do pino
             const mockLocations = [
-                { lat: -23.5505, lng: -46.6333, name: "Bar do Zé", type: "places", emoji: "🍻", title: "Bar Secrto" },
-                { lat: -23.5580, lng: -46.6596, name: "MASP", type: "places", emoji: "🏛️", title: "Museu" },
-                { lat: -23.5410, lng: -46.6450, name: "Samba na Praça", type: "events", emoji: "🎶", title: "Roda de Samba" }
+                { lat: -23.5505, lng: -46.6333, name: "Bar do Zé", type: "places", emoji: "🍻", title: "Bar Secreto" },
+                { lat: -23.5580, lng: -46.6596, name: "MASP", type: "places", emoji: "🏛️", title: "Museu de Arte Moderna" },
+                { lat: -23.5410, lng: -46.6450, name: "Samba da Praça", type: "events", emoji: "🎶", title: "Música ao Vivo (Gratuito)" },
+                { lat: -23.5615, lng: -46.6560, name: "A Casa do Porco", type: "places", emoji: "🍖", title: "Gastronomia (Lotação Máxima)" },
+                { lat: -23.5567, lng: -46.6880, name: "Beco do Batman", type: "places", emoji: "🎨", title: "Arte de Rua & Picos Instagramáveis" },
+                { lat: -23.5874, lng: -46.6576, name: "Parque Ibirapuera", type: "places", emoji: "🌳", title: "Lugar para piquenique e skate" },
+                { lat: -23.5435, lng: -46.6295, name: "Mercado Municipal", type: "places", emoji: "🥪", title: "Sanduíche de Mortadela Clássico!" },
+                { lat: -23.5478, lng: -46.6420, name: "Tokyo SP", type: "events", emoji: "🎤", title: "Noite de Karaokê (Promoção)" },
+                { lat: -23.5350, lng: -46.6275, name: "Pinacoteca", type: "places", emoji: "🖼️", title: "Exposição de Arte Contemporânea" }
             ];
 
             mockLocations.forEach(loc => {
@@ -275,6 +287,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function renderMockFeed() {
         const feedContainer = document.querySelector('.feed-container');
+        if (!feedContainer) return; // Guard for Landing Page
 
         const mockPosts = [
             {
@@ -367,29 +380,30 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Profile Tabs Logic
     const profileTabs = document.querySelectorAll('.profile-tab');
     const tabContents = document.querySelectorAll('.tab-content');
+    if (profileTabs.length > 0) {
+        profileTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active from all tabs
+                profileTabs.forEach(t => t.classList.remove('active'));
+                // Add active to clicked tab
+                tab.classList.add('active');
 
-    profileTabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            // Remove active from all tabs
-            profileTabs.forEach(t => t.classList.remove('active'));
-            // Add active to clicked tab
-            tab.classList.add('active');
+                // Hide all tab content
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                    content.classList.add('hidden');
+                });
 
-            // Hide all tab content
-            tabContents.forEach(content => {
-                content.classList.remove('active');
-                content.classList.add('hidden');
+                // Show target content
+                const targetId = `tab-${tab.dataset.tab}`;
+                const targetContent = document.getElementById(targetId);
+                if (targetContent) {
+                    targetContent.classList.remove('hidden');
+                    setTimeout(() => targetContent.classList.add('active'), 10);
+                }
             });
-
-            // Show target content
-            const targetId = `tab-${tab.dataset.tab}`;
-            const targetContent = document.getElementById(targetId);
-            if (targetContent) {
-                targetContent.classList.remove('hidden');
-                setTimeout(() => targetContent.classList.add('active'), 10);
-            }
         });
-    });
+    }
 
     // 5. New Post / Rolê Dynamic Form Logic
     const btnAddRoleItem = document.getElementById('btn-add-role-item');
