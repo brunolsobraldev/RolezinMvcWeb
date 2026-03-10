@@ -319,5 +319,5 @@ C:\Users\lfvad\Downloads\RolezinMvcWeb\RolezinMvcWeb\bin\Debug\net10.0\runtimes\
 C:\Users\lfvad\Downloads\RolezinMvcWeb\RolezinMvcWeb\bin\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\lfvad\Downloads\RolezinMvcWeb\RolezinMvcWeb\obj\Debug\net10.0\RolezinWebMvc.csproj.AssemblyReference.cache
 C:\Users\lfvad\Downloads\RolezinMvcWeb\RolezinMvcWeb\obj\Debug\net10.0\RolezinW.6A1F9EAC.Up2Date
-C:\Users\lfvad\Downloads\RolezinMvcWeb\RolezinMvcWeb\obj\Debug\net10.0\compressed\4p8zgpdgke-{0}-t69vefkr5p-t69vefkr5p.gz
-C:\Users\lfvad\Downloads\RolezinMvcWeb\RolezinMvcWeb\obj\Debug\net10.0\compressed\fzhhks7v7q-{0}-xx2ihl6b44-xx2ihl6b44.gz
+C:\Users\lfvad\Downloads\RolezinMvcWeb\RolezinMvcWeb\obj\Debug\net10.0\compressed\fzhhks7v7q-{0}-930ex17b8v-930ex17b8v.gz
+C:\Users\lfvad\Downloads\RolezinMvcWeb\RolezinMvcWeb\obj\Debug\net10.0\compressed\4p8zgpdgke-{0}-ligonfv3b6-ligonfv3b6.gz

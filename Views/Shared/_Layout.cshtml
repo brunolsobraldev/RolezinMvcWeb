@@ -6,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Rolezin - Descubra lugares e eventos incríveis para o seu próximo rolê!">
     <title>Rolezin - Onde vale o rolê</title>
+    
+    <!-- Favicon (Sparkle Emoji) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
 
     <!-- Google Fonts: Inter and Outfit -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -256,7 +259,15 @@
                         <p class="text-muted">Lugares e eventos que você marcou para não esquecer.</p>
                     </div>
                     <div class="feed-container">
-                        <div class="loader-placeholder">Nenhum item salvo ainda. Explore no mapa! 🔖</div>
+                        <!-- Empty State Card -->
+                        <div class="post-card glass-panel" style="text-align: center; padding: var(--space-xl); opacity: 0.7; border-style: dashed;">
+                            <div style="font-size: 3rem; color: var(--clr-text-muted); margin-bottom: var(--space-md);">
+                                <i class="ph ph-bookmark-simple"></i>
+                            </div>
+                            <h3>Nenhum item salvo ainda</h3>
+                            <p class="text-muted" style="margin-top: var(--space-sm);">Quando você curtir ou salvar um lugar no mapa, ele aparecerá aqui.</p>
+                            <button class="btn btn-secondary-outline" style="margin-top: var(--space-lg);" onclick="document.querySelector('[data-view=\'map\']').click()">Explorar o Mapa</button>
+                        </div>
                     </div>
                 </section>
 

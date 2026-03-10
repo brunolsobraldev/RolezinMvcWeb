@@ -1,61 +1,91 @@
 /* =========================================================================
-   ROLEZIN - Global Styles & Design System
+   ROLEZIN - Estilos Globais & Sistema de Design (CSS)
+   Este arquivo contém todas as cores, fontes, tamanhos e ajustes visuais do site.
    ========================================================================= */
 
-/* --- 1. CSS Variables (Design System) --- */
+/* --- 1. VARIÁVEIS CSS (O Coração do Design System) --- */
+/* Tudo que começa com '--' é uma variável que pode ser reutilizada no código todo.
+   Se a gente quiser mudar o tom de laranja do site no futuro, é só mudar aqui! */
 :root {
-    /* Color Palette - Vibrant, premium dark theme */
+    /* Paleta de Cores - Tema Escuro Base (Dark Theme) */
     --clr-bg: #0f111a;
+    /* Cor de Fundo super escura (quase preta) */
     --clr-surface: #1e2133;
+    /* Cor das "Caixas" e cards (um pouco mais claro que o fundo) */
     --clr-surface-light: #2c304b;
+    /* Cor de botões inativos e fundos secundários */
 
     --clr-primary: #ff5e3a;
-    /* Vibrant Orange for actions */
+    /* Laranja Vibrante - A cor principal da marca Rolezin */
     --clr-primary-glow: rgba(255, 94, 58, 0.4);
+    /* Sombra laranjinha brilhante para os botões */
+
     --clr-secondary: #8c52ff;
-    /* Deep Purple for premium/pro */
+    /* Roxo Profundo - Usado para coisas "Premium" / PRO */
     --clr-accent: #00d4ff;
-    /* Cyan for interactive elements */
+    /* Ciano Escuro - Usado para detalhes interativos (Houver, links) */
 
     --clr-text-main: #f8f9fa;
+    /* Brancão - Cor do texto principal de leitura */
     --clr-text-muted: #aab2c0;
+    /* Cinza Azulado - Cor para textos secundários e "dicas" */
 
-    /* Semantic Colors */
+    /* Cores Semânticas (Com Significado Fixo) */
     --clr-places: #ffb703;
-    /* Yellow for standard places */
+    /* Amarelo Ouro = Representa "Lugares/Locais" */
     --clr-events: #f15bb5;
-    /* Pink for events */
+    /* Rosa Choque = Representa "Eventos com Hora Marcada" */
 
-    /* Typography */
+    /* Tipografia (Fontes puxadas do Google Fonts no HTML) */
     --font-sans: 'Inter', sans-serif;
+    /* Fonte reta, usadada para textos longos (muito fácil de ler) */
     --font-display: 'Outfit', sans-serif;
+    /* Fonte redondinha, usada apenas para Títulos Grandões */
 
-    /* Spacing */
+    /* Sistema de Espaçamento (Margem e Padding) */
     --space-xs: 0.25rem;
+    /* Extra Pequeno = ~4px */
     --space-sm: 0.5rem;
+    /* Pequeno = ~8px */
     --space-md: 1rem;
+    /* Médio = ~16px */
     --space-lg: 1.5rem;
+    /* Grande = ~24px */
     --space-xl: 2.5rem;
+    /* Extra Grande = ~40px */
     --space-xxl: 4rem;
+    /* Gigante = ~64px */
 
-    /* Radii & Effects */
+    /* Bordas Arredondadas (Border Radius) */
     --radius-sm: 8px;
+    /* Pouco redondinho (Para fotos e menusinhos) */
     --radius-md: 16px;
+    /* Médio (Padrão para botões e cards pequenos) */
     --radius-lg: 24px;
+    /* Grande (Padrão das Caixas / Modal / Form) */
     --radius-pill: 9999px;
+    /* Formato de "Pílula" (Botões que ficam perfeitamente ovais no canto) */
 
+    /* Efeitos de Sombra de Caixas */
     --shadow-soft: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    /* Sombra suave para o vidro fosco flutuar */
     --shadow-glow: 0 0 20px var(--clr-primary-glow);
+    /* Sombra que "Acesa" como neon */
 
+    /* Tempos de Animação CSS */
     --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Rápida para Hover (Passar o Mouse) */
     --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Suave para Troca de Tela e Sanfonas */
 }
 
-/* --- 2. Reset & Base Styles --- */
+/* --- 2. RESET GERAL (A Base Limpa) --- */
+/* Mata margens e bordas padrões que variam de navegador para navegador */
 *,
 *::before,
 *::after {
     box-sizing: border-box;
+    /* O Tamanho de largura já inclui bordas e paddings internamente */
     margin: 0;
     padding: 0;
 }
@@ -99,11 +129,13 @@ img {
     display: block;
 }
 
-/* --- 3. Utilities & Glassmorphism --- */
+/* --- 3. CLASSES UTILITÁRIAS & GLASSMORPHISM (Efeito Vidro) --- */
 .hidden {
     display: none !important;
+    /* Força um elemento a sumir na tela */
 }
 
+/* Atalhos de cores de texto para não precisar criar CSS pra tudo */
 .text-primary {
     color: var(--clr-primary);
 }
@@ -126,57 +158,93 @@ img {
     color: #fff;
 }
 
+/* 
+    Isso é MÁGICA: "glass-panel" cria aquele efeito de "vidro jateado" translúcido.
+    Todas as caixas do app usam essa classe no HTML para terem esse visual premiado!
+*/
 .glass-panel {
     background: rgba(30, 33, 51, 0.6);
+    /* Cor de fundo meio transparente */
     backdrop-filter: blur(16px);
+    /* Esse é o comando que borra o que tem ATRÁS da div */
     -webkit-backdrop-filter: blur(16px);
+    /* Borrão especial para Safari / Iphones */
     border: 1px solid rgba(255, 255, 255, 0.05);
+    /* Bordinha branca 5% super fina de brilho */
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-soft);
 }
 
-/* --- 4. Main Layout Grid --- */
+/* --- 4. GRID DE LAYOUT PRINCIPAL DO APP INTERNO --- */
+/* Aqui dividimos a tela (100% da viewport height) em colunas de tamanhos específicos */
 .app-container {
     display: grid;
-    /* Sidebar | Main feed | Right insights panel */
+    /* Temos: 280px para o Menu Lateral Esq | "1fr" (Todo o resto livre) p/ o Meio | 340px Menu Lateral Dir */
     grid-template-columns: 280px 1fr 340px;
     gap: var(--space-lg);
     width: 100%;
     max-width: 1800px;
     margin: 0 auto;
+    /* Centraliza numa TV Gigante, se for o caso */
     height: 100vh;
+    /* Exatos 100% da altura do monitor no momento do acesso */
     padding: var(--space-md);
     overflow: hidden;
+    /* Nada "vaza" e empurra a tela criando barras de rolagem estranhas */
+    transition: grid-template-columns var(--transition-smooth);
+    /* Anima a expansão das telas */
 }
 
-/* --- 5. Sidebar Styles --- */
+/* Quando o Mapa ou Conquistas entram, o Javascript aciona essa classe para virar "2 colunas" apenas */
+.app-container.layout-2-cols {
+    grid-template-columns: 280px 1fr;
+}
+
+/* E mata o painel da direita */
+.app-container.layout-2-cols .insights-panel {
+    display: none;
+}
+
+/* --- 5. ESTILOS DO MENU LATERAL ESQUERDO (SIDEBAR) --- */
 .sidebar {
     display: flex;
     flex-direction: column;
+    /* Organiza os botões em pilha VERTICAL (um embaixo do outro) */
     padding: var(--space-lg);
     height: 100%;
+    /* Preenche os 100vh dentro da coluna dela */
 }
 
+/* Área do Logo lá em cima */
 .logo-container {
     display: flex;
     align-items: center;
+    /* Deixa o ícone alinhado no meio com o texto */
     gap: var(--space-sm);
+    /* Espaço entre o ícone as letras */
     margin-bottom: var(--space-xl);
+    /* Empurra os botões pra baixo */
 }
 
+/* Texto Maior "ROLEZIN" */
 .logo-text {
     font-size: 2rem;
     font-weight: 800;
+    /* Super negrito */
     letter-spacing: -1px;
+    /* Letras levemente mais coladas ficam mais modernas */
 }
 
+/* Caixa em volta dos links do menu */
 .main-nav {
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
     flex-grow: 1;
+    /* Faz o menu ocupar todo o espaço sobrando e joga o "perfil" lá pro fim da tela */
 }
 
+/* Visual Padrão de cada botão do menu lateral */
 .nav-item {
     display: flex;
     align-items: center;
@@ -186,36 +254,49 @@ img {
     font-size: 1.1rem;
     font-weight: 500;
     color: var(--clr-text-muted);
+    /* Cinza claro quando inativo */
     transition: all var(--transition-fast);
+    /* Anima a cor quando passa o mouse */
 }
 
+/* Tamanho do ícone (Phosphoricons) */
 .nav-item i {
     font-size: 1.5rem;
 }
 
+/* Quando "Passar o mouser em cima" de um botão qualquer */
 .nav-item:hover {
     background: rgba(255, 255, 255, 0.05);
+    /* Um brilho branquinho de fundo */
     color: var(--clr-text-main);
     transform: translateX(4px);
+    /* Botão anda 4 pixels pro lado (Efeito Clicável) */
 }
 
+/* Quando o botão representar a "Tela Atual" (Feed, Mapa, Perfil...) */
 .nav-item.active {
-    background: var(--clr-primary);
     background: linear-gradient(135deg, var(--clr-primary), #ff8a00);
+    /* Degradê Laraja vibrante */
     color: #fff;
     box-shadow: var(--shadow-glow);
+    /* Brilhinho neon em volta do botão ativo */
 }
 
+/* Desliga a animação de "andar pro lado" se o botão já estiver selecionado */
 .nav-item.active:hover {
     transform: none;
 }
 
+/* Rodapé do Menu Lateral (Onde fica a foto de Perfil) */
 .sidebar-bottom {
     margin-top: auto;
+    /* Empurrado pelo flex-grow: 1 lááá pra baixo */
     padding-top: var(--space-md);
     border-top: 1px solid rgba(255, 255, 255, 0.1);
+    /* Linha divisória fininha */
 }
 
+/* Caixinha Clicável do Perfil do Usuário */
 .user-profile-mini {
     display: flex;
     align-items: center;
@@ -223,20 +304,27 @@ img {
     padding: var(--space-sm);
     border-radius: var(--radius-md);
     background: rgba(0, 0, 0, 0.2);
+    /* Fundo um pouco mais escuro que o normal */
     cursor: pointer;
+    /* Transforma a Setinha do Mouse no Dedo apontando (Mão) */
     transition: background var(--transition-fast);
 }
 
 .user-profile-mini:hover {
     background: rgba(0, 0, 0, 0.4);
+    /* Escurece mais ainda quando passa o mouse (Efeito botão real) */
 }
 
+/* Imagem da Fotinha (Avatar) */
 .avatar {
     width: 48px;
     height: 48px;
     border-radius: 50%;
+    /* Faz a imagem quadrada virar uma BOLINHA perfeita */
     object-fit: cover;
+    /* Se a foto for retângulo, ela não estica (espreme). Ela corta as bordas pra focar no meio */
     border: 2px solid var(--clr-accent);
+    /* Borda ciano envolta do rosto */
 }
 
 .user-info {
@@ -249,64 +337,81 @@ img {
     font-size: 0.95rem;
 }
 
+/* Tags de identificação menores ("Pro", "Lugares", etc) */
 .badge {
     display: inline-block;
     padding: 2px 8px;
     border-radius: var(--radius-pill);
+    /* Pílula total */
     font-size: 0.7rem;
     font-weight: 800;
     text-transform: uppercase;
+    /* FORÇA TUDO FICA EM MAIÚSCULO, IGUAL ISSO */
     letter-spacing: 1px;
 }
 
+/* Tag Roxinha Específica do Plano PRO em baixo do nome */
 .pro-badge {
     background: linear-gradient(135deg, var(--clr-secondary), #d400ff);
     color: #fff;
     box-shadow: 0 0 10px rgba(140, 82, 255, 0.5);
     margin-top: 2px;
     align-self: flex-start;
+    /* Se alinhe à esquerda, não extenda o tamanho todo da caixa pai */
 }
 
-/* --- 6. Main Content Area --- */
+/* --- 6. ÁREA DE CONTEÚDO PRINCIPAL (FEED, MAPA, ETC) --- */
 .main-content {
     display: flex;
     flex-direction: column;
     align-items: center;
+    /* Centraliza a coluna do Feed no eixo cruzado (X) */
     height: 100%;
     overflow-y: auto;
-    /* Custom scrollbar for webkit */
+    /* Permite rolar a tela pra baixo só nessa barra do meio */
+
+    /* Configurações para Firefox, Chrome e Edge pra criar aquela barra de scroll preta e fininha (Não padrão de fabrica) */
     scrollbar-width: thin;
     scrollbar-color: var(--clr-surface-light) transparent;
 }
 
+/* Modificando as cores e tamanho da Scrollbar no Chrome/Edge (.WebKit) */
 .main-content::-webkit-scrollbar {
     width: 6px;
 }
 
+/* O "fundo do buraco" onde a barra de rolagem correta (Invisível) */
 .main-content::-webkit-scrollbar-track {
     background: transparent;
 }
 
+/* A barrinha cinza/preta que o usuário puxa com o mouse */
 .main-content::-webkit-scrollbar-thumb {
     background-color: var(--clr-surface-light);
     border-radius: var(--radius-pill);
 }
 
+/* Cada "página" dentro do app. (Por padrão TODAS começam escondidas 'none') */
 .view-section {
     display: none;
     flex-direction: column;
     height: 100%;
 }
 
+/* Essa classe é adicionada pelo Javascript quando eu clico numa aba. Ela que liga a view! */
 .view-section.active {
     display: flex;
     animation: fadeIn var(--transition-smooth);
+    /* Dá o brilho de surgimento devagar */
 }
 
+/* Centraliza os posts no meio da div pra não ficar jogado pra esquerda */
 #view-feed {
     align-items: center;
 }
 
+/* --- ANIMAÇÕES --- */
+/* A função fadeIn diz pro navegador: "Mova de 10px Cima para Baixo enquanto a transparência vai de 0 para 1" */
 @keyframes fadeIn {
     from {
         opacity: 0;
@@ -319,35 +424,43 @@ img {
     }
 }
 
+/* --- HEADER / CABEÇALHO COM FILtROS --- */
 .content-header {
     display: flex;
     justify-content: space-between;
+    /* Um bloco no começo e um bloco no final, afasta eles */
     align-items: center;
     padding: var(--space-md) var(--space-lg);
     margin-bottom: var(--space-lg);
-
     max-width: 800px;
     width: 100%;
     margin-left: auto;
+    /* Truque de alinhamento ao centro */
     margin-right: auto;
 
+    /* Sticky serve pra 'colar' no topo enquanto você faz o Scroll do mouse! */
     position: sticky;
     top: 0;
     z-index: 50;
+    /* Z-Index 50: Fica "por cima" de (quase) tudo pra não ser tampado pelos Posts */
 
     background: rgba(15, 17, 26, 0.85);
     backdrop-filter: blur(12px);
+    /* Borrão de fundo porque barra do topo é translúcida */
 }
 
+/* Caixa com a lista de Botões: "Tudo", "Lugares", "Eventos" */
 .header-filters {
     display: flex;
     gap: var(--space-sm);
 }
 
+/* Botões do Filtro ali de cima */
 .filter-btn {
     padding: 8px 16px;
     border-radius: var(--radius-pill);
     background: var(--clr-surface-light);
+    /* Cor cinza clarinha/azulada */
     color: var(--clr-text-muted);
     font-weight: 500;
     font-size: 0.9rem;
@@ -357,55 +470,75 @@ img {
 .filter-btn:hover {
     background: rgba(255, 255, 255, 0.1);
     color: var(--clr-text-main);
+    /* Volta a ser branco */
 }
 
 .filter-btn.active {
     background: #fff;
+    /* Fica fortão para dizer que está clicado */
     color: #000;
 }
 
+/* --- BARRA DE PESQUISA (Busca) --- */
 .search-bar {
     display: flex;
     align-items: center;
     background: rgba(0, 0, 0, 0.3);
+    /* Preto, mas transparente 30%*/
     border-radius: var(--radius-pill);
     padding: 8px 16px;
     width: 300px;
     border: 1px solid rgba(255, 255, 255, 0.1);
+    /* Uma borda fininha pra dar efeito chique */
     transition: border-color var(--transition-fast);
 }
 
+/* Quando Clica na lupa do search... O CSS foca na barra toda! */
 .search-bar:focus-within {
     border-color: var(--clr-accent);
+    /* A borda inteira fica Ciano! */
     box-shadow: 0 0 0 1px var(--clr-accent);
+    /* E ganha uma sombinha brilhante! Isso mostra que o input ta aceso! */
 }
 
+/* Ícone da Lupa */
 .search-bar i {
     color: var(--clr-text-muted);
     margin-right: 8px;
     font-size: 1.2rem;
 }
 
+/* O quadradinho digitável para o texto do formulário não ter cor de fundo zoando a div .search-bar */
 .search-bar input {
     background: none;
     border: none;
     color: var(--clr-text-main);
     width: 100%;
     outline: none;
-    font-family: var(--font-sans);
+    /* Tira borda preta nativa do Chrome */
+    font-family: inherit;
 }
 
-/* Feed Container */
+/* Troca a cor do "Pesquisar por perfis, trends..." */
+.search-bar input::placeholder {
+    color: var(--clr-text-muted);
+}
+
+/* --- ALINHAMENTO DO CONTEÚDO (FEED) --- */
 .feed-container {
     display: flex;
     flex-direction: column;
+    /* Coloca um Post em baixo do outro */
     gap: var(--space-lg);
+    /* Espaço de respiro grande entre cada post */
     padding-bottom: var(--space-xl);
     max-width: 800px;
+    /* Largura MÁXIMA que o feed pode ter (Não estica em telas muito largas) */
     margin: 0 auto;
     width: 100%;
 }
 
+/* Aviso de "Carregando..." enquanto o JS puxa os falsos (Mock) */
 .loader-placeholder {
     text-align: center;
     color: var(--clr-text-muted);
@@ -414,13 +547,15 @@ img {
     font-size: 1.2rem;
 }
 
-/* Map specific styles */
+/* --- 6.1 MAPA EXCLUSIVO DO ROLEZIN (Modificando o LeafletJS) --- */
 .map-wrapper {
     flex-grow: 1;
+    /* Estende e usa todo o espaço vertical disponível na tela */
     min-height: 800px;
     width: 100%;
     border-radius: var(--radius-lg);
     overflow: hidden;
+    /* Não deixa o plugin de mapa sair pintando as áreas arredondadas */
     position: relative;
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
@@ -438,7 +573,25 @@ img {
     gap: var(--space-sm);
 }
 
-/* --- 7. Insights Panel (Right Sidebar) --- */
+/* 
+   Hackeando o CSS nativo da Biblioteca Leaflet:
+   Trocando o fundo e a cor das letrinhas das caixinhas clicáveis (Popups) do mapa!
+*/
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background: var(--clr-surface);
+    color: var(--clr-text-main);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Alterando o título do Popup para ficar Laranja (Da cor Primária) */
+.leaflet-popup-content b {
+    color: var(--clr-primary);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+}
+
+/* --- 7. PAINEL DE INSIGHTS (A BARRA DIREITA DO SITE) --- */
 .insights-panel {
     display: flex;
     flex-direction: column;
@@ -446,8 +599,10 @@ img {
     padding: var(--space-lg);
     height: 100%;
     overflow-y: auto;
+    /* Permite esse lado direito rolar independentemente */
 }
 
+/* Oculta completamente a barra visual do lado direito mas mantém a rolagem ativa com Scrol do Rato */
 .insights-panel::-webkit-scrollbar {
     display: none;
 }
@@ -458,8 +613,10 @@ img {
     color: var(--clr-text-main);
 }
 
+/* Lista Das Trends ("Em alta na cidade") */
 .trending-list {
     list-style: none;
+    /* Tira as bolinhas que aparecem por padrão na tag <li> */
     display: flex;
     flex-direction: column;
     gap: var(--space-sm);
@@ -485,6 +642,7 @@ img {
     margin-right: 4px;
 }
 
+/* -- MINICARDS (Dos Roteiros na lateral direita) -- */
 .itinerary-card {
     display: flex;
     gap: var(--space-md);
@@ -497,6 +655,7 @@ img {
 
 .itinerary-card:hover {
     transform: translateY(-2px);
+    /* Pula um tiquinho pra cima */
     background: rgba(0, 0, 0, 0.4);
 }
 
@@ -531,28 +690,36 @@ img {
     color: var(--clr-text-main);
 }
 
+/* -- O QUADRADÃO DE PROPAGANDA (Seja PRO) -- */
 .cta-pro-card {
     margin-top: auto;
+    /* Joga ele pro finalzinho do painel (Rodapé flexbox) */
     background: linear-gradient(135deg, rgba(140, 82, 255, 0.2), rgba(212, 0, 255, 0.1));
     border: 1px solid rgba(140, 82, 255, 0.3);
+    /* Bordinha Roxa Neon */
     padding: var(--space-lg);
     border-radius: var(--radius-md);
     text-align: center;
     position: relative;
     overflow: hidden;
+    /* Corta a bola do Radial-Gradient */
 }
 
+/* Cria uma "Bola Roxa" na ponta do banner pra dar aquele efeitão especial */
 .cta-pro-card::before {
     content: '';
     position: absolute;
+    /* Posição absoluta descola da "tela atual" do boxpai */
     top: -50%;
     left: -50%;
     width: 200%;
     height: 200%;
     background: radial-gradient(circle, rgba(140, 82, 255, 0.2) 0%, transparent 60%);
     z-index: 0;
+    /* Joga PRA TRÁS dos textos */
 }
 
+/* Garante que os Textos do CTA fiquem acima (Z-index 1) da Bola roxa lá do fundo! */
 .cta-pro-card h4,
 .cta-pro-card p,
 .cta-pro-card button {
@@ -571,6 +738,7 @@ img {
     margin-bottom: var(--space-md);
 }
 
+/* -- BOTÕES GERAIS E CLASSE DE BOTÃO PRIMÁRIA ROXA -- */
 .btn {
     padding: 10px 24px;
     border-radius: var(--radius-pill);
@@ -583,19 +751,26 @@ img {
     background: linear-gradient(135deg, var(--clr-secondary), #d400ff);
     color: white;
     box-shadow: 0 4px 15px rgba(140, 82, 255, 0.3);
+    /* Sombra que vaza a cor roxa e dá efeito brilhante */
 }
 
 .btn-primary:hover {
     transform: translateY(-2px);
+    /* Efeito 3D para o botão saltar pra cima */
     box-shadow: 0 6px 20px rgba(140, 82, 255, 0.5);
+    /* Aumenta o espalhamento do brilho */
 }
 
 .btn-full {
     width: 100%;
+    /* Empurra botão pros cantos */
 }
 
-/* --- 8. Responsive Adjustments --- */
+/* --- 8. DESIGN RESPONSIVO PARA TELAS PEQUENAS (Ipad e Laptoos de bolso) --- */
 @media (max-width: 1200px) {
+
+    /* Assim que a largura do site atingir 1200 pixels, nós forçamos a exclusão do ".insights-panel"
+       e convertemos o container em apenas 2 colunas.  */
     .app-container {
         grid-template-columns: 240px 1fr;
     }
@@ -605,7 +780,7 @@ img {
     }
 }
 
-/* --- 9. Post Card Styles --- */
+/* --- 9. ESTILOS DO CARTÃO DE POSTAGEM (Feed Card) --- */
 .post-card {
     padding: var(--space-lg);
     display: flex;
@@ -614,11 +789,13 @@ img {
     transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
+/* Ao passar o Mouse no Post, o Card flutua! */
 .post-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
 }
 
+/* Topo do Post (Lado a lado usando Flex-Between) */
 .post-header {
     display: flex;
     justify-content: space-between;
@@ -646,6 +823,7 @@ img {
     color: var(--clr-text-muted);
 }
 
+/* Emblemas Superiores Direitos do Post (Lugares/Eventos, Role PRO) */
 .post-badges {
     display: flex;
     gap: var(--space-xs);
@@ -661,8 +839,10 @@ img {
     font-weight: 700;
     text-transform: uppercase;
     box-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+    /* O neon Ciano ali do "RolePRO" */
 }
 
+/* Área de Textos Média do Post */
 .post-content {
     display: flex;
     flex-direction: column;
@@ -678,11 +858,14 @@ img {
     font-size: 1rem;
     color: #e2e8f0;
     line-height: 1.5;
+    /* Altura da linha 150% pro texto respirar na leitura! */
 }
 
+/* Seção de Hashtags */
 .post-tags-container {
     display: flex;
     flex-wrap: wrap;
+    /* Se estourar a linha, as hastags descem bonitinhas pra proxima (Não buga horizontal) */
     gap: var(--space-xs);
     margin-top: var(--space-xs);
 }
@@ -700,13 +883,16 @@ img {
 
 .post-hash:hover {
     background: rgba(255, 94, 58, 0.2);
+    /* Fica mais opaco o laranja */
 }
 
+/* Container de Fotão */
 .post-media {
     width: 100%;
     margin-top: var(--space-sm);
 }
 
+/* Customização do Object-fit em imagens gigantes pra não "deformarem" os cantos */
 .post-image {
     width: 100%;
     max-height: 400px;
@@ -715,6 +901,7 @@ img {
     border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
+/* Rodapé do Post (Distância, Reais (R$), Likes e Commets) */
 .post-footer {
     display: flex;
     justify-content: space-between;
@@ -740,8 +927,10 @@ img {
 
 .text-places {
     color: var(--clr-places);
+    /* Padrão Amarelo lá do Global! */
 }
 
+/* Área de Ícones com Ações do Usuário (Curtir, Salvar, Comentar) */
 .post-actions {
     display: flex;
     gap: var(--space-md);
@@ -757,6 +946,7 @@ img {
     transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
+/* Efeito legal: O Ícone aumenta 5% na escala real e pisca na cor principal ! */
 .action-btn:hover {
     color: var(--clr-text-main);
     transform: scale(1.05);
@@ -770,28 +960,16 @@ img {
     color: var(--clr-primary);
 }
 
-/* --- 10. Map Customizations --- */
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
-    background: var(--clr-surface);
-    color: var(--clr-text-main);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.leaflet-popup-content b {
-    color: var(--clr-primary);
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-}
-
-/* --- 11. Profile View Styles --- */
+/* --- 11. TELA DE PERFIL (ESTILOS) --- */
 .profile-header {
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    /* Se a foto de capa passar do limite, esconde o resto */
     margin-bottom: var(--space-lg);
 }
 
+/* Faixa Retangular da Capa do Perfil (Igual X / Twitter) */
 .profile-cover {
     height: 200px;
     width: 100%;
@@ -803,6 +981,7 @@ img {
     object-fit: cover;
 }
 
+/* Barrinha embaixo da capa que empurra o botão de "Editar Perfil" pro finalzinho */
 .profile-info-bar {
     display: flex;
     justify-content: space-between;
@@ -811,10 +990,15 @@ img {
     height: 60px;
 }
 
+/* 
+   Hack Visual: A bolinha da foto não fica DENTRO da barra. 
+   O 'top: -60px' faz ela atravessar a imagem de capa pra cima, criando o efeito flutuante!
+*/
 .profile-avatar-wrapper {
     position: relative;
     top: -60px;
     padding: 4px;
+    /* O espacinho que vai virar a bordinha preta entre a foto e a capa */
     background: var(--clr-surface);
     border-radius: 50%;
     display: inline-block;
@@ -826,8 +1010,10 @@ img {
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid var(--clr-accent);
+    /* A mesma borda ciano de todo o App */
 }
 
+/* Área dos botões circulares ali na direita da foto */
 .profile-actions-top {
     display: flex;
     align-items: center;
@@ -842,6 +1028,7 @@ img {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
+    /* Bolinha perfeita */
     background: rgba(255, 255, 255, 0.1);
     color: var(--clr-text-main);
     font-size: 1.2rem;
@@ -852,9 +1039,11 @@ img {
     background: rgba(255, 255, 255, 0.2);
 }
 
+/* Info do Perfil em si (Nome, @arroba, Bio Geral) */
 .profile-details {
     padding: 0 var(--space-lg) var(--space-lg);
     margin-top: 20px;
+    /* Compensa a foto que tínhamos jogado lá pra cima */
 }
 
 .profile-name-group {
@@ -878,6 +1067,7 @@ img {
 .profile-bio {
     font-size: 1rem;
     max-width: 600px;
+    /* Impede a Bio de esticar eternamente se a tala for gigante */
     margin-bottom: var(--space-md);
     line-height: 1.6;
 }
@@ -893,6 +1083,7 @@ img {
     align-items: center;
     gap: 6px;
     color: var(--clr-accent);
+    /* Os "Azuis de Link" */
     font-weight: 500;
 }
 
@@ -900,6 +1091,7 @@ img {
     font-size: 1.2rem;
 }
 
+/* Aquele placar de "Seguidores | Rolês VIPs | Comentários" */
 .profile-stats {
     display: flex;
     gap: var(--space-xl);
@@ -925,6 +1117,7 @@ img {
     letter-spacing: 1px;
 }
 
+/* --- ABAS INTERNAS DO PERFIL (Posts, Avaliações, Salvos, Roteiros...) --- */
 .profile-tabs {
     display: flex;
     gap: var(--space-md);
@@ -938,6 +1131,7 @@ img {
     font-weight: 600;
     color: var(--clr-text-muted);
     border-bottom: 2px solid transparent;
+    /* Invisível por padrão */
     transition: all var(--transition-fast);
 }
 
@@ -947,23 +1141,28 @@ img {
 
 .profile-tab.active {
     color: var(--clr-primary);
+    /* Ascende pro Laranja! */
     border-bottom-color: var(--clr-primary);
+    /* Cria o traço em baixo indicando página ativa! */
 }
 
+/* Div que engloba tudo lá de baixo que será substituído no clique */
 .profile-content-area {
     flex-grow: 1;
 }
 
+/* O conteúdo das abas. Repare que TODAS nascem travadas (Display none) */
 .tab-content {
     display: none;
     animation: fadeIn var(--transition-smooth);
 }
 
+/* Pelo JavaScript no app.js, a classe "Ativa" é aplicada em um filho único e ele aparece na tela! */
 .tab-content.active {
     display: block;
 }
 
-/* --- 12. New Post Form Styles --- */
+/* --- 12. ESTILOS DO FORMULÁRIO "CRIAR ROLÊ" --- */
 .new-post-header {
     margin-bottom: var(--space-lg);
     padding: var(--space-lg);
@@ -978,6 +1177,7 @@ img {
 
 .new-post-form-container {
     max-width: 800px;
+    /* Formulário não fica esticadão feioso */
     margin: 0 auto;
     width: 100%;
     display: flex;
@@ -985,6 +1185,7 @@ img {
     gap: var(--space-lg);
 }
 
+/* Partes Lógicas do Formulário (Infos Gerais e As Paradas Dinâmicas) */
 .form-section {
     padding: var(--space-lg);
     display: flex;
@@ -996,6 +1197,7 @@ img {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    /* Pequeno suspiro entre o Título (Label) e a caixa onde o cara digita (Input) */
 }
 
 .form-group label {
@@ -1003,31 +1205,40 @@ img {
     color: var(--clr-text-main);
 }
 
+/* Padronizando Caixas de Texto (Uma Linha) e Caixonas de Texto Longo (TextArea) */
 .form-input,
 .form-textarea {
     background: rgba(0, 0, 0, 0.4);
+    /* Fundo quase todo preto */
     border: 1px solid rgba(255, 255, 255, 0.1);
+    /* Bordinha fantasma cinza branca */
     border-radius: var(--radius-sm);
     padding: 12px 16px;
     color: #fff;
     font-family: var(--font-sans);
+    /* Traz a fonte do App de volta porque Input do Chrome fode isso */
     font-size: 1rem;
     transition: all var(--transition-fast);
 }
 
+/* Área de Descrição do Rolê / Textão */
 .form-textarea {
     resize: vertical;
+    /* O caboclo só consegue puxar a caixa pra cima e pra baixo, não pro lado pra quebrar layout */
     min-height: 80px;
 }
 
+/* Quando o usuário está clicado/digitando dentro da caixa de texto */
 .form-input:focus,
 .form-textarea:focus {
     outline: none;
+    /* Desliga o quadradão azul nativo do Chrome */
     border-color: var(--clr-primary);
+    /* Ascende o laranja! */
     box-shadow: 0 0 0 2px rgba(255, 94, 58, 0.2);
 }
 
-/* Custom Checkbox */
+/* -- CHECKBOX CUSTOMIZADO "ROLÊ PRIVADO / PÚBLICO" -- */
 .form-group-toggle {
     margin-top: var(--space-sm);
 }
@@ -1039,8 +1250,10 @@ img {
     cursor: pointer;
     font-size: 1rem;
     user-select: none;
+    /* Não enche o saco a pessoa tentando arrastar o mouse e grifar o texto do lado */
 }
 
+/* Esconde a porra da caixinha feia default de checkbox que os navegadores injetam no site */
 .toggle-container input {
     position: absolute;
     opacity: 0;
@@ -1049,6 +1262,7 @@ img {
     width: 0;
 }
 
+/* Cria uma Falsa "trilha" com CSS (A casinha onde o botaozinho desliza) */
 .checkmark {
     height: 24px;
     width: 44px;
@@ -1058,11 +1272,13 @@ img {
     transition: var(--transition-fast);
 }
 
+/* Cria o Bolotão Redondo Branco (A chave falsa por cima do checkbox nativo invísivel) */
 .checkmark:after {
     content: "";
     position: absolute;
     display: block;
     left: 4px;
+    /* Inicialmente Puxado pra Esquerda (Desligado) */
     top: 4px;
     width: 16px;
     height: 16px;
@@ -1071,25 +1287,31 @@ img {
     transition: var(--transition-fast);
 }
 
+/* Quando você clicar no Checkbox fantasma, o Checkmark real de visual altera suas cores pra Laranja! */
 .toggle-container input:checked~.checkmark {
     background: linear-gradient(135deg, var(--clr-primary), #ff8a00);
 }
 
+/* E empurra o bolotão branco pra Direita! */
 .toggle-container input:checked~.checkmark:after {
     left: 24px;
 }
 
-/* Dynamic Role Item Card */
+
+/* -- CARTÕES DE "PARADA" ADICIONADOS DINAMICAMENTE PELO JAVASCRIPT -- */
 .role-item-card {
     background: rgba(30, 33, 51, 0.8);
     border: 1px solid rgba(255, 94, 58, 0.3);
+    /* Eles ficam laranjinado de fundo pra destaque */
     border-radius: var(--radius-md);
     padding: var(--space-lg);
     margin-bottom: var(--space-md);
     position: relative;
     animation: fadeIn var(--transition-fast);
+    /* Pipoca animado na tela qnd usuário clica no "+" */
 }
 
+/* Título de "Onde foi a Xº Parada?" */
 .role-item-header {
     display: flex;
     justify-content: space-between;
@@ -1106,6 +1328,7 @@ img {
     gap: 8px;
 }
 
+/* Bolotinha com o "1, 2, 3" pra explicar a ordem do lugarzinho */
 .role-item-header h4 .order-badge {
     background: var(--clr-primary);
     color: white;
@@ -1118,8 +1341,10 @@ img {
     font-size: 0.9rem;
 }
 
+/* Lixeira pra apagar a parada se desistir */
 .btn-remove-item {
     color: #ff3a3a;
+    /* Vermelhinho básico padrão de Deletar coisas */
     font-size: 1.2rem;
     padding: 4px;
 }
@@ -1128,24 +1353,29 @@ img {
     color: #ff0000;
 }
 
+/* Input Clicável do C# na Vertical (Ao Inves de Pilha Coluna) */
 .form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    /* 50% / 50% */
     gap: var(--space-md);
 }
 
-/* Star Rating */
+/* -- SISTEMA DE ESTRELINHAS DOURADAS DE AVALIAÇÃO -- */
 .star-rating-input {
     display: flex;
     flex-direction: row-reverse;
+    /* HACK CSS PURO: As estrelas de Trás Puxam a de Frente usando Seletor Irmão */
     justify-content: flex-end;
     gap: 4px;
 }
 
+/* Esconde as Bolinhas Radio "Comumns" do HTML */
 .star-rating-input input {
     display: none;
 }
 
+/* Usa os "Labels" em formato da Fonte/Estrela Emoji ★ pra clicar em cima delas em vez do botão redondo de verdade */
 .star-rating-input label {
     cursor: pointer;
     font-size: 2rem;
@@ -1153,15 +1383,18 @@ img {
     transition: color 0.2s;
 }
 
+/* Quando Clicar em "3", o CCS marca o 3 de Amarelo.. e depois aplica TODOS "~" PELA ESQUERDA de amarelo tb */
+/* Ou seja: 3 se torna "1, 2 e 3" amarelos. */
 .star-rating-input input:checked~label,
 .star-rating-input label:hover,
 .star-rating-input label:hover~label {
     color: var(--clr-places);
 }
 
-/* Image Upload Zone */
+/* -- CAIXA DE FAZER UPLOAD DE IMAGEM FINGIDA -- */
 .upload-zone {
     border: 2px dashed rgba(255, 255, 255, 0.2);
+    /* Borda tracejada dá efeito de "Pisque aqui" */
     border-radius: var(--radius-md);
     padding: var(--space-xl);
     text-align: center;
@@ -1173,18 +1406,23 @@ img {
 
 .upload-zone:hover {
     border-color: var(--clr-accent);
+    /* Borda tracejada CIANO pro cara jogar a FOTO! */
     background: rgba(0, 212, 255, 0.05);
+    /* Fundo com leve cianezinho */
     color: var(--clr-text-main);
 }
 
+/* O Ícone de Camera super imenso pra mostrar pro burro onde deve clicar */
 .upload-zone i {
     font-size: 2.5rem;
     color: var(--clr-accent);
     margin-bottom: 8px;
 }
 
+/* -- BOTÃO SECUNDÁRIO PADRÃO (Cancelar) -- */
 .btn-secondary-outline {
     border: 1px solid var(--clr-text-muted);
+    /* Sem fundo, apenas Bordinha e Texto */
     color: var(--clr-text-main);
     padding: 12px 24px;
 }
@@ -1198,11 +1436,13 @@ img {
 .form-actions {
     display: flex;
     justify-content: flex-end;
+    /* Joga os botões de Enviar tudo pra borda Direita! */
     gap: var(--space-md);
     padding: var(--space-lg);
 }
 
-/* --- 13. Badges View Styles --- */
+
+/* --- 13. ESTILOS DE GAMIFICAÇÃO ("CONQUISTAS") --- */
 .badges-header {
     margin-bottom: var(--space-lg);
     padding: var(--space-lg);
@@ -1214,12 +1454,14 @@ img {
     margin-bottom: var(--space-sm);
 }
 
+/* Um quadradão responsível. Tenta colocar no minimo com largura 280, e se tiver espaço empurra mais pra grid vertical */
 .badges-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: var(--space-lg);
 }
 
+/* A Caixinha com o Troféuzinho / Icone Fosco */
 .badge-card {
     background: rgba(30, 33, 51, 0.6);
     border: 1px solid rgba(255, 255, 255, 0.05);
@@ -1232,21 +1474,28 @@ img {
     transition: all var(--transition-fast);
 }
 
+/* Se você "Desbloqueou" o trofel, ele tira a cor feionilda para brilhar o Azul (Efeito Ciano forte) */
 .badge-card.unlocked {
     border-color: rgba(0, 212, 255, 0.3);
     background: linear-gradient(135deg, rgba(30, 33, 51, 0.8), rgba(0, 212, 255, 0.05));
 }
 
+/* Se não, o Bagulho vira Cinza Total, Desligado! */
 .badge-card.locked {
     opacity: 0.7;
+    /* Opacidade baixa (Lado escurecido) */
     filter: grayscale(80%);
+    /* Fica TUDO em tons de cinza preto/branco, perde cor amarela do ouro */
 }
 
+/* Dentro do card, isso engloba os Emojis/ícones fáceis */
 .badge-icon-wrapper {
     width: 80px;
     height: 80px;
     border-radius: 50%;
+    /* Faz a div rodar para uma bolinha bonitinha redondinha */
     background: rgba(255, 255, 255, 0.1);
+    /* Uma poquinha mais claro q a cartolina pra aparecer o contorno do troféozin */
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1255,15 +1504,19 @@ img {
     color: var(--clr-text-muted);
 }
 
+/* Somente os Desbloqueados de fato ganham Sombra Brilhante Coloridona no Icone */
 .badge-card.unlocked .badge-icon-wrapper {
     background: rgba(0, 212, 255, 0.2);
     color: var(--clr-accent);
+    /* Icone pinta Ciano Forte */
     box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
 }
 
+/* Tem Trofeis Ouro, e eles são "Premium", e não Cianos. Essa classe força ele amarelo "ouro" reluzente */
 .badge-card.unlocked .badge-icon-wrapper.gold {
     background: rgba(255, 183, 3, 0.2);
     color: var(--clr-places);
+    /* Cor Amarela Ouro */
     box-shadow: 0 0 15px rgba(255, 183, 3, 0.3);
 }
 
@@ -1280,6 +1533,7 @@ img {
     flex-grow: 1;
 }
 
+/* Data Desbloqueado */
 .badge-date {
     font-size: 0.85rem;
     color: var(--clr-accent);
@@ -1292,24 +1546,38 @@ img {
     margin-top: 4px;
 }
 
+/* O Fundão Preto/Fundo Escuro da barrinha horizontal de Load Progresso de Desbloqueio */
 .badge-progress {
     width: 100%;
     height: 8px;
+    /* Fininha e deitada */
     background: rgba(0, 0, 0, 0.5);
+    /* Parte vazia (Muda!) */
     border-radius: var(--radius-pill);
+    /* Bordas redonditas */
     overflow: hidden;
     margin-bottom: 8px;
 }
 
+/* A porção pintada (Pode ser Width: 30% no CSS/HTML ali!) de Cores. Efeito bem Apple UI !  */
 .progress-bar {
     height: 100%;
     background: linear-gradient(90deg, var(--clr-primary), var(--clr-accent));
 }
 
-/* --- 14. Light Theme Specifics --- */
+/* --- 14. O TERROR DOS DEVS: O TEMA CLARO (LIGHT THEME) --- */
+/*
+   Como Funciona?
+   Quando o usuário clica no botão "solzinho" do Header, o JS injeta a classe "light-theme"
+   direto na tag <body> do HTML.
+
+   Esses códigos abaixo "sobreescrevem" as variáveis do início do documento SÓ pra quem tiver essa tag no Body.
+*/
 body.light-theme {
     --clr-bg: #f3f4f6;
+    /* Fundo brancão meio cinza */
     --clr-surface: #ffffff;
+    /* Fundo puro branco nas caixas (Cards) */
     --clr-surface-light: #e5e7eb;
 
     --clr-primary: #ff5e3a;
@@ -1318,15 +1586,20 @@ body.light-theme {
     --clr-accent: #0077ff;
 
     --clr-text-main: #1f2937;
+    /* Grafite escuro para ler (Texto 100% Preto machuca a vista no branco!) */
     --clr-text-muted: #6b7280;
+    /* Textos Secundários acinzentados */
 }
 
 body {
     transition: background-color var(--transition-smooth), color var(--transition-smooth);
+    /* O fadin entre o Claro Escuro devagar! */
 }
 
+/* Redefinindo o efeito Vidro pro Fundo Branco */
 body.light-theme .glass-panel {
     background: rgba(255, 255, 255, 0.85);
+    /* Vidro Branco, e não mais preto borrado do Darkmode */
     border: 1px solid rgba(0, 0, 0, 0.05);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
 }
@@ -1337,6 +1610,7 @@ body.light-theme .content-header {
 
 body.light-theme .search-bar {
     background: rgba(0, 0, 0, 0.05);
+    /* Escurece de leve a barra de busca, pois o fundo já é brancão */
     border: 1px solid rgba(0, 0, 0, 0.1);
 }
 
@@ -1356,6 +1630,7 @@ body.light-theme .user-profile-mini {
 
 body.light-theme .user-profile-mini:hover {
     background: rgba(0, 0, 0, 0.08);
+    /* Efeito Hover fica sendo um cinza mais escurinho um poquino */
 }
 
 body.light-theme .btn-theme-toggle {
@@ -1378,6 +1653,7 @@ body.light-theme .badge-card.unlocked {
 
 body.light-theme .badge-progress {
     background: rgba(0, 0, 0, 0.1);
+    /* Fundão de carregamento Cinza claro */
 }
 
 body.light-theme .filter-btn {
@@ -1397,6 +1673,7 @@ body.light-theme .post-card {
     border: 1px solid rgba(0, 0, 0, 0.05);
 }
 
+/* Os textos das postagens do feed que estavão brancos/cinzinhas para leitura no NightMode */
 body.light-theme .post-text {
     color: #374151;
     /* readable text for posts */
@@ -1418,6 +1695,7 @@ body.light-theme .itinerary-card:hover {
     background: rgba(0, 0, 0, 0.08);
 }
 
+/* O fundo do balãozinho de fala de quando clica no Mapa Leaflet */
 body.light-theme .leaflet-popup-content-wrapper,
 body.light-theme .leaflet-popup-tip {
     background: #ffffff;
@@ -1426,30 +1704,47 @@ body.light-theme .leaflet-popup-tip {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
+/* Formularios de Input e Caixas de Texto (Select) para modo Claro */
 body.light-theme .form-input,
 body.light-theme .form-textarea,
-body.light-theme select.form-input {
+body.light-theme select {
     background: rgba(255, 255, 255, 0.9);
     border-color: rgba(0, 0, 0, 0.2);
     color: var(--clr-text-main);
 }
 
+/* Cada Pedaço clicável da caixinha (Option), quando aberta no Menu de Rolos dropdown */
+body.light-theme select option {
+    background: #ffffff;
+    color: var(--clr-text-main);
+}
+
 body.light-theme .role-item-card {
     background: rgba(255, 255, 255, 0.85);
+    /* Deixa a parada nova adicionada em branco ! */
     border-color: rgba(0, 0, 0, 0.1);
 }
 
 body.light-theme .upload-zone {
     background: rgba(255, 255, 255, 0.5);
+    /* Caxona tracejada fica branca */
     border-color: rgba(0, 0, 0, 0.2);
     color: var(--clr-text-main);
 }
 
-/* --- 15. Landing Page Styles --- */
+
+/* --- 15. TELA DE LOGIN ESTILOSA ("LANDING PAGE") --- */
 .landing-container {
     display: none;
+    /* Só exibido se deslogar (Ou abrir pela primeira vez) */
     min-height: 100vh;
     width: 100%;
+    /* 
+       Usa Multiplos Fundos:
+       Aplica primeiro um Gradiente super escuro. 
+       Aplica na cama da baixo uma Imagem Unsplash da Baladona.
+       Isso Cria o efeito FadeEscurecido sem precisar criar Divs falsas de opacidade.
+    */
     background: linear-gradient(135deg, rgba(15, 17, 26, 0.95), rgba(30, 33, 51, 0.95)),
         url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1920&q=80') top/cover no-repeat fixed;
     align-items: center;
@@ -1460,16 +1755,19 @@ body.light-theme .upload-zone {
     flex-direction: column;
 }
 
+/* Se por milagre o usuário deixou modo claro Ligado mas é forçado pra tela de login... */
 body.light-theme .landing-container {
     background: linear-gradient(135deg, rgba(243, 244, 246, 0.9), rgba(255, 255, 255, 0.9)),
         url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1920&q=80') top/cover no-repeat fixed;
 }
 
+/* Acende a tela da Landing Page via Display Flex e Aplica o Slow FadeIn pra dar aquele gosto bom no usuário! */
 .landing-container.active {
     display: flex;
     animation: fadeIn 0.5s ease-out forwards;
 }
 
+/* NavBar fake do TOpo da tela de login - Somente decorativo com botões FALSOS */
 .landing-nav {
     display: flex;
     justify-content: space-between;
@@ -1496,6 +1794,7 @@ body.light-theme .landing-container {
     justify-content: center;
     align-items: center;
     min-height: 90vh;
+    /* Basicamente Preenche a Tela Toda */
     width: 100%;
 }
 
@@ -1503,6 +1802,7 @@ body.light-theme .landing-container {
     display: flex;
     gap: var(--space-xl);
     max-width: 1200px;
+    /* Previne a foto ficar gigantesca em TV's */
     width: 90%;
     align-items: center;
     justify-content: space-between;
@@ -1510,9 +1810,11 @@ body.light-theme .landing-container {
 
 .landing-hero {
     flex: 1;
+    /* Ocupa um terço ou metade da tela sem frescura de pxls */
     padding-right: var(--space-xl);
 }
 
+/* Placar Estilozão ("2M usuarios, 50k eventos") */
 .hero-stats {
     display: flex;
     flex-wrap: wrap;
@@ -1541,13 +1843,17 @@ body.light-theme .landing-container {
     font-weight: 600;
 }
 
+/* -- A Caixa Central onde o cara digita Ponto e Senha -- */
 .login-box {
     width: 100%;
     max-width: 450px;
+    /* Fica gordinha e chamativa mas não estupida de grane. */
     padding: var(--space-xl);
     animation: slideUp 0.6s ease-out forwards;
+    /* Chega Deslizanod */
 }
 
+/* Pequeno balancim de Subida da Caixa de Login!  */
 @keyframes slideUp {
     from {
         opacity: 0;
@@ -1560,6 +1866,7 @@ body.light-theme .landing-container {
     }
 }
 
+/* Se for celular, vira o Placar Hero e a Caixa pro modelo empilhado Verticol! */
 @media (max-width: 992px) {
     .landing-content {
         flex-direction: column;
