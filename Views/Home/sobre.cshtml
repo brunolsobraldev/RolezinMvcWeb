@@ -1,8 +1,6 @@
 ﻿@{
     Layout = null;
 }
-<link rel="stylesheet" href="~/css/styles.css">
-
 <!DOCTYPE html>
 <html lang="pt-br">
 
@@ -19,11 +17,12 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap"
         rel="stylesheet">
 
-    <!-- Phosphor Icons -->
-    <script src="https://unpkg.com/phosphor-icons/web"></script>
+    <!-- Phosphor Icons (padronizado com Index.cshtml) -->
+    <script src="https://unpkg.com/@@phosphor-icons/web"></script>
 
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="css/styles.css">
+    <!-- Custom CSS (caminho Razor correto) -->
+    <link rel="stylesheet" href="~/css/styles.css">
+    <link rel="stylesheet" href="~/css/about.css">
 </head>
 
 <body class="dark-theme">
@@ -35,13 +34,13 @@
         <nav class="landing-nav glass-panel">
             <div class="logo-container">
                 <i class="ph ph-sparkle text-primary text-2xl"></i>
-                <a href="index.html" class="logo-text" style="font-size: 1.5rem; text-decoration: none;">Role<span
+                <a href="/" class="logo-text" style="font-size: 1.5rem; text-decoration: none;">Role<span
                         class="text-primary">zin</span></a>
             </div>
             <div class="landing-nav-links">
                 <a href="#problema" class="nav-item">O Problema</a>
                 <a href="#solucao" class="nav-item">A Solução</a>
-                <a href="index.html" class="btn btn-primary" style="text-decoration: none;">Acessar Plataforma</a>
+                <a href="/" class="btn btn-primary" style="text-decoration: none;">Acessar Plataforma</a>
             </div>
         </nav>
 
@@ -162,7 +161,7 @@
             <h2 style="font-size: 2.5rem; margin-bottom: var(--space-md);">Pronto para parar de perder tempo?</h2>
             <p style="font-size: 1.2rem; color: var(--clr-text-muted); margin-bottom: var(--space-xl);">Junte-se a
                 50.000+ rolezeiros que já planejam com a gente.</p>
-            <a href="index.html" class="btn btn-primary"
+            <a href="/" class="btn btn-primary"
                 style="font-size: 1.2rem; padding: 14px 40px; text-decoration: none;">Venha para a Plataforma</a>
         </section>
 

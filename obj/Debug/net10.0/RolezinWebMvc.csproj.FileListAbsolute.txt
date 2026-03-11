@@ -94,5 +94,6 @@ C:\Users\bruno.lsobral\OneDrive - SENAC - SP\RolezinMvcWeb\RolezinWebMvc\obj\Deb
 C:\Users\bruno.lsobral\OneDrive - SENAC - SP\RolezinMvcWeb\RolezinWebMvc\obj\Debug\net10.0\RolezinWebMvc.pdb
 C:\Users\bruno.lsobral\OneDrive - SENAC - SP\RolezinMvcWeb\RolezinWebMvc\obj\Debug\net10.0\RolezinWebMvc.genruntimeconfig.cache
 C:\Users\bruno.lsobral\OneDrive - SENAC - SP\RolezinMvcWeb\RolezinWebMvc\obj\Debug\net10.0\ref\RolezinWebMvc.dll
-C:\Users\bruno.lsobral\OneDrive - SENAC - SP\RolezinMvcWeb\RolezinWebMvc\obj\Debug\net10.0\compressed\fzhhks7v7q-{0}-wdelli233m-wdelli233m.gz
-C:\Users\bruno.lsobral\OneDrive - SENAC - SP\RolezinMvcWeb\RolezinWebMvc\obj\Debug\net10.0\compressed\4p8zgpdgke-{0}-xhnrx6s8np-xhnrx6s8np.gz
+C:\Users\bruno.lsobral\OneDrive - SENAC - SP\RolezinMvcWeb\RolezinWebMvc\obj\Debug\net10.0\compressed\6rhvt7lyq4-{0}-8j47ps6q6e-8j47ps6q6e.gz
+C:\Users\bruno.lsobral\OneDrive - SENAC - SP\RolezinMvcWeb\RolezinWebMvc\obj\Debug\net10.0\compressed\fzhhks7v7q-{0}-f0d09hrw0r-f0d09hrw0r.gz
+C:\Users\bruno.lsobral\OneDrive - SENAC - SP\RolezinMvcWeb\RolezinWebMvc\obj\Debug\net10.0\compressed\4p8zgpdgke-{0}-8giypgq4t1-8giypgq4t1.gz

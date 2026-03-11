@@ -1,13 +1,17 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using RolezinWebMvc.Models;
-using Microsoft.AspNetCore.Mvc;
 
 namespace RolezinWebMvc.Controllers;
 
 public class HomeController : Controller
 {
     public IActionResult Index()
+    {
+        return View();
+    }
+
+    public IActionResult Sobre()
     {
         return View();
     }

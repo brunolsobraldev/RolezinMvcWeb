@@ -1,0 +1,91 @@
+/* =========================================================================
+   ROLEZIN - Sobre Page Styles (about.css)
+   Carregado APENAS no Sobre.cshtml, após o styles.css
+   ========================================================================= */
+
+/* --- 1. Scroll Fix ---
+   O .landing-container no styles.css usa position: fixed (necessário no Index).
+   Aqui sobrescrevemos para a página Sobre poder rolar normalmente.
+   ------------------------------------------------------------------ */
+#about-page.landing-container {
+    position: relative;
+    overflow-y: visible;
+    height: auto;
+    min-height: 100vh;
+}
+
+/* --- 2. About Hero --- */
+.about-hero-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    width: 100%;
+}
+
+/* --- 3. About Solution Feature Rows --- */
+.about-feature-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xl);
+    flex-wrap: wrap;
+}
+
+.about-feature-row.reverse {
+    flex-wrap: wrap-reverse;
+}
+
+.about-feature-text {
+    flex: 1;
+    min-width: 300px;
+}
+
+.about-feature-text h3 {
+    font-size: 2rem;
+    margin-bottom: var(--space-sm);
+}
+
+.about-feature-text p {
+    font-size: 1.1rem;
+    color: var(--clr-text-muted);
+    margin-bottom: var(--space-md);
+    line-height: 1.6;
+}
+
+.about-feature-icon {
+    flex: 1;
+    min-width: 300px;
+    padding: var(--space-lg);
+    text-align: center;
+    font-size: 5rem;
+}
+
+/* --- 4. About CTA Section --- */
+.about-cta-section {
+    text-align: center;
+    padding: 100px var(--space-md);
+}
+
+.about-cta-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: var(--space-md);
+}
+
+.about-cta-section p {
+    font-size: 1.2rem;
+    color: var(--clr-text-muted);
+    margin-bottom: var(--space-xl);
+}
+
+/* --- 5. Problem Cards --- */
+.problem-card {
+    border-top: 4px solid var(--clr-danger);
+}
+
+/* --- 6. Solution Rows Container --- */
+.solution-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 80px;
+    margin-top: 60px;
+}
