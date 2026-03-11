@@ -1,7 +1,13 @@
+using Microsoft.EntityFrameworkCore;
+using RolezinWebMvc.Models.Entities;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddDbContext<RolezinDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("RolezinDb")));
 
 var app = builder.Build();
 

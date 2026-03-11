@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\bruno.lsobral\\OneDrive - SENAC - SP\\RolezinMvcWeb\\RolezinWebMvc\\RolezinWebMvc.csproj": {}
+    "C:\\Users\\lfvad\\Downloads\\RolezinMvcWeb\\RolezinMvcWeb\\RolezinWebMvc.csproj": {}
   },
   "projects": {
-    "C:\\Users\\bruno.lsobral\\OneDrive - SENAC - SP\\RolezinMvcWeb\\RolezinWebMvc\\RolezinWebMvc.csproj": {
+    "C:\\Users\\lfvad\\Downloads\\RolezinMvcWeb\\RolezinMvcWeb\\RolezinWebMvc.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\bruno.lsobral\\OneDrive - SENAC - SP\\RolezinMvcWeb\\RolezinWebMvc\\RolezinWebMvc.csproj",
+        "projectUniqueName": "C:\\Users\\lfvad\\Downloads\\RolezinMvcWeb\\RolezinMvcWeb\\RolezinWebMvc.csproj",
         "projectName": "RolezinWebMvc",
-        "projectPath": "C:\\Users\\bruno.lsobral\\OneDrive - SENAC - SP\\RolezinMvcWeb\\RolezinWebMvc\\RolezinWebMvc.csproj",
-        "packagesPath": "C:\\Users\\bruno.lsobral\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\bruno.lsobral\\OneDrive - SENAC - SP\\RolezinMvcWeb\\RolezinWebMvc\\obj\\",
+        "projectPath": "C:\\Users\\lfvad\\Downloads\\RolezinMvcWeb\\RolezinMvcWeb\\RolezinWebMvc.csproj",
+        "packagesPath": "C:\\Users\\lfvad\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\lfvad\\Downloads\\RolezinMvcWeb\\RolezinMvcWeb\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\bruno.lsobral\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\lfvad\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -25,7 +25,7 @@
           "net10.0"
         ],
         "sources": {
-          "C:\\Program Files\\dotnet\\library-packs": {},
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -49,6 +49,18 @@
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[10.0.3, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.3, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -68,7 +80,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.100/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.103/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

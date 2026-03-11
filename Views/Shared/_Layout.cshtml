@@ -1,34 +1,515 @@
 ﻿<!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
-    <meta charset="utf-8" />
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rolezin - Descubra lugares e eventos incríveis para o seu próximo rolê!">
+    <title>Rolezin - Onde vale o rolê</title>
+    
+    <!-- Favicon (Sparkle Emoji) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
 
-    <title>@ViewData["Title"] - Rolezin</title>
+    <!-- Google Fonts: Inter and Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
 
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@@phosphor-icons/web"></script>
+
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="~/css/styles.css">
-    <script src="https://unpkg.com/phosphor-icons/web"></script>
 </head>
 
-<body>
+<body class="dark-theme">
+    <div id="landing-page" class="landing-container active">
+        <!-- Landing Navbar -->
+        <nav class="landing-nav glass-panel">
+            <div class="logo-container">
+                <i class="ph ph-sparkle text-primary" style="font-size: 2.5rem;"></i>
+                <h1 class="logo-text" style="font-size: 2.2rem;">Role<span class="text-primary">zin</span></h1>
+            </div>
+            <div class="landing-nav-links">
+                <a href="/#recursos" class="nav-item" style="font-size: 1.2rem;">Recursos</a>
+                <a href="/#comunidade" class="nav-item" style="font-size: 1.2rem;">Comunidade</a>
+                <button class="btn btn-primary auth-trigger-btn" style="font-size: 1.2rem; padding: 10px 24px;">Entrar</button>
+            </div>
+        </nav>
 
-    <!-- SUA NAVBAR -->
-    <nav class="landing-nav glass-panel">
-        <div class="logo-container">
-            <i class="ph ph-sparkle text-primary text-2xl"></i>
-            <h1 class="logo-text">Role<span class="text-primary">zin</span></h1>
-        </div>
-
-        <div class="landing-nav-links">
-            <a href="#recursos" class="nav-item">Recursos</a>
-            <a href="#comunidade" class="nav-item">Comunidade</a>
-            <button class="btn btn-primary auth-trigger-btn">Entrar</button>
-        </div>
-    </nav>
-
-    <div class="container">
         @RenderBody()
+
+        <!-- Landing Footer -->
+        <footer class="landing-footer glass-panel">
+            <div class="logo-container" style="margin-bottom: var(--space-md);">
+                <i class="ph ph-sparkle text-primary" style="font-size: 2.5rem;"></i>
+                <h2 class="logo-text" style="font-size: 2.2rem;">Role<span class="text-primary">zin</span></h2>
+            </div>
+            <p class="text-muted">© 2026 Rolezin Inc. Todos os direitos reservados. Onde vale o rolê.</p>
+            <div class="footer-links">
+                <a href="#">Termos de Uso</a>
+                <a href="#">Privacidade</a>
+                <a href="#">Contato</a>
+            </div>
+        </footer>
     </div>
 
+    <!-- Auth Modal Overlay -->
+    <div id="auth-modal" class="auth-modal hidden">
+        <div class="auth-modal-content">
+            <button class="btn-icon close-modal-btn" id="close-auth"><i class="ph ph-x"></i></button>
+            <div class="login-box glass-panel" style="animation: none;">
+                <h3 style="font-size: 1.8rem; margin-bottom: var(--space-sm); text-align: center;">Entrar</h3>
+                <p class="text-muted" style="text-align: center; margin-bottom: var(--space-lg);">Acesse para
+                    descobrir seu próximo rolê.</p>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email">E-mail</label>
+                        <input type="email" id="login-email" class="form-input" placeholder="seu@email.com"
+                            required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: var(--space-lg);">
+                        <label for="login-password">Senha</label>
+                        <input type="password" id="login-password" class="form-input" placeholder="••••••••"
+                            required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full"
+                        style="font-size: 1.1rem; padding: 14px;">Entrar na Plataforma <i
+                            class="ph ph-arrow-right"></i></button>
+                    <div class="login-footer"
+                        style="margin-top: var(--space-lg); text-align: center; font-size: 0.9rem; color: var(--clr-text-muted);">
+                        Não tem uma conta? <a href="#" id="go-to-register" class="text-primary"
+                            style="font-weight: 600;">Cadastre-se</a>
+                    </div>
+                </form>
+
+                <!-- Registration Form (Hidden by Default) -->
+                <form id="register-form" style="display: none;">
+                    <div class="form-group">
+                        <label for="reg-name">Nome Completo</label>
+                        <input type="text" id="reg-name" class="form-input" placeholder="João Silva" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-email">E-mail</label>
+                        <input type="email" id="reg-email" class="form-input" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: var(--space-lg);">
+                        <label for="reg-password">Senha</label>
+                        <input type="password" id="reg-password" class="form-input"
+                            placeholder="Crie uma senha forte" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full"
+                        style="font-size: 1.1rem; padding: 14px;">Criar Conta <i
+                            class="ph ph-user-plus"></i></button>
+                    <div class="login-footer"
+                        style="margin-top: var(--space-lg); text-align: center; font-size: 0.9rem; color: var(--clr-text-muted);">
+                        Já tem uma conta? <a href="#" id="go-to-login" class="text-primary"
+                            style="font-weight: 600;">Faça Login</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Platform Wrapper (Hidden until login) -->
+    <div id="main-app-wrapper" class="hidden">
+        <div class="app-container">
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar glass-panel">
+                <div class="logo-container">
+                    <i class="ph ph-sparkle text-primary text-3xl"></i>
+                    <h1 class="logo-text">Role<span class="text-primary">zin</span></h1>
+                </div>
+
+                <nav class="main-nav">
+                    <a href="#" class="nav-item active" data-view="feed">
+                        <i class="ph ph-house"></i>
+                        <span>Início</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="map">
+                        <i class="ph ph-map-pin"></i>
+                        <span>Mapa Explorar</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="itineraries">
+                        <i class="ph ph-list-numbers"></i>
+                        <span>Meus Roteiros</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="saved">
+                        <i class="ph ph-bookmark-simple"></i>
+                        <span>Salvos</span>
+                    </a>
+                    <a href="#" class="nav-item" data-view="badges">
+                        <i class="ph ph-medal"></i>
+                        <span>Conquistas</span>
+                    </a>
+
+                    <a href="#" class="nav-item btn-primary new-post-btn" data-view="newpost"
+                        style="margin-top: 10px; justify-content: center;">
+                        <i class="ph ph-plus"></i>
+                        <span>Novo Rolê</span>
+                    </a>
+                </nav>
+
+                <div class="sidebar-bottom">
+                    <button id="theme-toggle" class="nav-item btn-theme-toggle"
+                        style="width: 100%; justify-content: center; margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.1);">
+                        <i class="ph ph-sun"></i>
+                        <span>Modo Claro</span>
+                    </button>
+                    <div class="user-profile-mini" data-view="profile">
+                        <img src="https://ui-avatars.com/api/?name=Usuario+Teste&background=random" alt="User Profile"
+                            class="avatar">
+                        <div class="user-info">
+                            <span class="user-name">João Silva</span>
+                            <span class="badge pro-badge">PRO</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Feed View -->
+                <section id="view-feed" class="view-section active">
+                    <header class="content-header glass-panel">
+                        <div class="header-filters">
+                            <button class="filter-btn active">Feed Principal</button>
+                            <button class="filter-btn">Lugares</button>
+                            <button class="filter-btn">Eventos Próximos</button>
+                        </div>
+                        <div class="search-bar">
+                            <i class="ph ph-magnifying-glass"></i>
+                            <input type="text" placeholder="Buscar lugares, categorias" aria-label="Busca">
+                        </div>
+                    </header>
+
+                    <div class="feed-container">
+                        <!-- Placeholder for Posts -->
+                        <div class="loader-placeholder">Carregando o melhor rolê pra você... ✨</div>
+                    </div>
+                </section>
+
+                <!-- Map View -->
+                <section id="view-map" class="view-section hidden">
+                    <div class="map-controls glass-panel">
+                        <h3>Explorar Mapa</h3>
+                        <div class="map-filters">
+                            <span class="tag bg-places">Lugares</span>
+                            <span class="tag bg-events">Eventos</span>
+                            <span class="tag">Rolê PRO 👑</span>
+                        </div>
+                    </div>
+                    <div id="map-container" class="map-wrapper"></div>
+                </section>
+
+                <!-- Itineraries View -->
+                <section id="view-itineraries" class="view-section hidden">
+                    <div class="content-header glass-panel" style="margin-bottom: var(--space-lg);">
+                        <h2>Meus Roteiros</h2>
+                        <p class="text-muted">Explore roteiros salvos ou crie os seus próprios para compartilhar com os amigos.</p>
+                    </div>
+
+                    <div class="feed-container">
+                        @if (ViewBag.Roteiros != null)
+                        {
+                            var roteiros = (IEnumerable<RolezinWebMvc.Models.Entities.RolePublicacao>)ViewBag.Roteiros;
+                            if (roteiros.Any())
+                            {
+                                foreach (var roteiro in roteiros)
+                                {
+                                    <div class="itinerary-card glass-panel" style="padding: var(--space-lg); margin-bottom: var(--space-md); flex-direction: row; align-items: center; display: flex;">
+                                        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=300&q=80" alt="Capa Roteiro" style="width: 120px; height: 120px; border-radius: 12px; object-fit: cover;">
+                                        <div class="itinerary-info" style="flex-grow: 1; margin-left: var(--space-md);">
+                                            <h3 style="font-size: 1.5rem; margin-bottom: var(--space-sm);">@roteiro.Titulo</h3>
+                                            <p style="font-size: 1rem; color: var(--clr-text-muted); margin-bottom: var(--space-sm);">@roteiro.Descricao</p>
+                                            <div class="itinerary-meta" style="font-size: 0.95rem; display: flex; gap: var(--space-md);">
+                                                <span><i class="ph ph-map-pin"></i> @(roteiro.RoleItems?.Count ?? 0) locais</span>
+                                                <span style="color: var(--clr-text-muted);">Por @(roteiro.IdPublicacaoNavigation?.IdPerfilNavigation?.IdUsuarioNavigation?.Nickname ?? "Usuário")</span>
+                                                <span style="color: var(--clr-primary); margin-left: auto;"><i class="ph ph-heart"></i> @(roteiro.IdPublicacaoNavigation?.QuantidadeCurtidas ?? 0) curtidas</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                            else
+                            {
+                                <div class="loader-placeholder">Nenhum roteiro encontrado no seu histórico. 🗺️</div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="loader-placeholder">Carregando roteiros... 🗺️</div>
+                        }
+
+                        <button class="btn btn-primary btn-full" style="padding: 16px; font-size: 1.1rem; margin-top: var(--space-md); filter: hue-rotate(250deg);"><i class="ph ph-plus-circle"></i> Criar Novo Roteiro</button>
+                    </div>
+                </section>
+
+                <!-- Saved View -->
+                <section id="view-saved" class="view-section hidden">
+                    <div class="content-header glass-panel" style="margin-bottom: var(--space-lg);">
+                        <h2>Itens Salvos</h2>
+                        <p class="text-muted">Lugares e eventos que você marcou para não esquecer.</p>
+                    </div>
+                    <div class="feed-container">
+                        <!-- Empty State Card -->
+                        <div class="post-card glass-panel" style="text-align: center; padding: var(--space-xl); opacity: 0.7; border-style: dashed;">
+                            <div style="font-size: 3rem; color: var(--clr-text-muted); margin-bottom: var(--space-md);">
+                                <i class="ph ph-bookmark-simple"></i>
+                            </div>
+                            <h3>Nenhum item salvo ainda</h3>
+                            <p class="text-muted" style="margin-top: var(--space-sm);">Quando você curtir ou salvar um lugar no mapa, ele aparecerá aqui.</p>
+                            <button class="btn btn-secondary-outline" style="margin-top: var(--space-lg);" onclick="document.querySelector('[data-view=\'map\']').click()">Explorar o Mapa</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Profile View -->
+                <section id="view-profile" class="view-section hidden">
+                    <div class="profile-header glass-panel">
+                        <div class="profile-cover">
+                            <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80"
+                                alt="Capa do Perfil" class="cover-image">
+                        </div>
+                        <div class="profile-info-bar">
+                            <div class="profile-avatar-wrapper">
+                                <img src="https://ui-avatars.com/api/?name=Usuario+Teste&background=random&size=150"
+                                    alt="Avatar" class="profile-avatar-large">
+                            </div>
+                            <div class="profile-actions-top">
+                                <button class="btn btn-primary">Editar Perfil</button>
+                                <button class="btn btn-icon"><i class="ph ph-share-network"></i></button>
+                            </div>
+                        </div>
+                        <div class="profile-details">
+                            <div class="profile-name-group">
+                                <h2 class="profile-title">João Silva</h2>
+                                <span class="badge pro-badge">PRO</span>
+                            </div>
+                            <span class="profile-handle">joaosilva</span>
+                            <p class="profile-bio">Explorador de botecos escondidos e amante de um bom karaokê indie.
+                                Sempre
+                                em busca do melhor carbonara de SP. ðŸ🎤</p>
+                            <div class="profile-socials">
+                                <a href="#" class="social-link"><i class="ph ph-instagram-logo"></i> joaosilva.ig</a>
+                                <a href="#" class="social-link"><i class="ph ph-tiktok-logo"></i> joaosilva.tk</a>
+                            </div>
+                            <div class="profile-stats">
+                                <div class="stat-item"><span class="stat-value">42</span> <span
+                                        class="stat-label">Lugares</span></div>
+                                <div class="stat-item"><span class="stat-value">15</span> <span
+                                        class="stat-label">Roteiros</span></div>
+                                <div class="stat-item"><span class="stat-value">3.2k</span> <span
+                                        class="stat-label">Seguidores</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="profile-tabs glass-panel">
+                        <button class="profile-tab active" data-tab="posts">Postagens</button>
+                        <button class="profile-tab" data-tab="roteiros">Roteiros (Rolês)</button>
+                        <button class="profile-tab" data-tab="comments">Comentários</button>
+                    </div>
+
+                    <div class="profile-content-area">
+                        <!-- Tab Content Placeholder -->
+                        <div class="tab-content active" id="tab-posts">
+                            <div class="feed-container">
+                                <div class="loader-placeholder">Carregando postagens... ✨</div>
+                            </div>
+                        </div>
+                        <div class="tab-content hidden" id="tab-roteiros">
+                            <div class="loader-placeholder">Carregando roteiros... 🗺️</div>
+                        </div>
+                        <div class="tab-content hidden" id="tab-comments">
+                            <div class="loader-placeholder">Carregando histórico... 💬</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- New Post View -->
+                <section id="view-newpost" class="view-section hidden">
+                    <div class="new-post-header glass-panel">
+                        <h2>Criar Novo Rolê ✨</h2>
+                        <p class="text-muted">Compartilhe sua experiência. Adicione os lugares que você visitou!</p>
+                    </div>
+
+                    <div class="new-post-form-container">
+                        <!-- General RolePublicacao Info -->
+                        <div class="form-section glass-panel">
+                            <div class="form-group">
+                                <label for="post-title">Título do Rolê</label>
+                                <input type="text" id="post-title" class="form-input"
+                                    placeholder="Ex: De tarde no MASP e Noite na Augusta">
+                            </div>
+                            <div class="form-group">
+                                <label for="post-desc">Como foi o geral?</label>
+                                <textarea id="post-desc" class="form-textarea"
+                                    placeholder="Conta pra galera os detalhes principais dessa experiência..."
+                                    rows="3"></textarea>
+                            </div>
+
+                            <div class="form-group-toggle">
+                                <label class="toggle-container">
+                                    <input type="checkbox" id="post-private">
+                                    <span class="checkmark"></span>
+                                    Rolê Privado (Só eu posso ver)
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- RoleItems Container -->
+                        <div id="role-items-container">
+                            <!-- Items will be injected here by JS -->
+                        </div>
+
+                        <!-- Add New Item Button -->
+                        <button id="btn-add-role-item" class="btn btn-secondary-outline btn-full">
+                            <i class="ph ph-plus-circle"></i> Adicionar Parada (Local/Evento)
+                        </button>
+
+                        <!-- Submit Actions -->
+                        <div class="form-actions glass-panel"
+                            style="margin-top: var(--space-xl); margin-bottom: var(--space-xl);">
+                            <button class="btn form-cancel">Cancelar</button>
+                            <button class="btn btn-primary form-submit">Publicar Rolê 🚀</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Badges / Conquistas View -->
+                <section id="view-badges" class="view-section hidden">
+                    <div class="badges-header glass-panel">
+                        <h2>Mural de Conquistas 🏆</h2>
+                        <p class="text-muted">Desbloqueie medalhas ao explorar novos lugares e engajar com a comunidade!
+                        </p>
+                    </div>
+
+                    <div class="badges-grid">
+                        <!-- Unlocked Badge: Posts -->
+                        <div class="badge-card unlocked">
+                            <div class="badge-icon-wrapper"
+                                style="color: #ff5e3a; box-shadow: 0 0 15px rgba(255, 94, 58, 0.4);">
+                                <i class="ph-fill ph-camera"></i>
+                            </div>
+                            <h4>Fotógrafo Local</h4>
+                            <p>Você adicionou 10 fotos autênticas aos seus roteiros.</p>
+                            <span class="badge-date">Desbloqueada em 15 Jan 2026</span>
+                        </div>
+
+                        <!-- Unlocked Badge: Engagement -->
+                        <div class="badge-card unlocked">
+                            <div class="badge-icon-wrapper"
+                                style="color: #8c52ff; box-shadow: 0 0 15px rgba(140, 82, 255, 0.4);">
+                                <i class="ph-fill ph-hands-clapping"></i>
+                            </div>
+                            <h4>Voz da Razão</h4>
+                            <p>Seus comentários receberam mais de 100 curtidas da comunidade.</p>
+                            <span class="badge-date">Desbloqueada em 28 Fev 2026</span>
+                        </div>
+
+                        <!-- Unlocked Badge: Basic -->
+                        <div class="badge-card unlocked">
+                            <div class="badge-icon-wrapper gold">
+                                <i class="ph-fill ph-star"></i>
+                            </div>
+                            <h4>Crítico de Boteco</h4>
+                            <p>Avaliou 10 ou mais bares e restaurantes.</p>
+                            <span class="badge-date">Desbloqueada em 02 Mar 2026</span>
+                        </div>
+
+                        <!-- Locked Badge: Comments -->
+                        <div class="badge-card locked">
+                            <div class="badge-icon-wrapper">
+                                <i class="ph ph-chat-centered-text"></i>
+                            </div>
+                            <h4>Tagarela do Rolê</h4>
+                            <p>Comente em 50 postagens de outros usuários.</p>
+                            <div class="badge-progress">
+                                <div class="progress-bar" style="width: 64%"></div>
+                            </div>
+                            <span class="badge-status">Progresso: 32/50 comentários</span>
+                        </div>
+
+                        <!-- Locked Badge: Postings -->
+                        <div class="badge-card locked">
+                            <div class="badge-icon-wrapper">
+                                <i class="ph ph-paper-plane-tilt"></i>
+                            </div>
+                            <h4>Guia Turístico</h4>
+                            <p>Crie e publique 20 roteiros completos na plataforma.</p>
+                            <div class="badge-progress">
+                                <div class="progress-bar" style="width: 25%"></div>
+                            </div>
+                            <span class="badge-status">Progresso: 5/20 roteiros</span>
+                        </div>
+
+                        <!-- Locked Badge: Checkins -->
+                        <div class="badge-card locked">
+                            <div class="badge-icon-wrapper">
+                                <i class="ph ph-map-pin"></i>
+                            </div>
+                            <h4>Mochileiro de Fim de Semana</h4>
+                            <p>Faça check-in em 15 eventos diferentes.</p>
+                            <div class="badge-progress">
+                                <div class="progress-bar" style="width: 80%"></div>
+                            </div>
+                            <span class="badge-status">Progresso: 12/15 eventos</span>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Right Insights Panel -->
+            <aside class="insights-panel glass-panel">
+                <div class="insight-section">
+                    <h3 class="section-title">Trending Rolês 🔥</h3>
+                    <ul class="trending-list">
+                        <li><span class="trending-hash">#</span>petfriendly</li>
+                        <li><span class="trending-hash">#</span>rodiziobarato</li>
+                        <li><span class="trending-hash">#</span>sextouSP</li>
+                        <li><span class="trending-hash">#</span>karaoke</li>
+                    </ul>
+                </div>
+
+                <div class="insight-section">
+                    <h3 class="section-title">Sugestões de Roteiros</h3>
+                    <div class="itinerary-card">
+                        <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=300&q=80"
+                            alt="Bares Secretos" class="itinerary-img">
+                        <div class="itinerary-info">
+                            <h4>Bares Secretos SP</h4>
+                            <p>Por mariajulia</p>
+                            <div class="itinerary-meta">
+                                <span><i class="ph ph-map-pin"></i> 4 locais</span>
+                                <span>$$$</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-pro-card">
+                    <h4>Seja Rolezin PRO 👑</h4>
+                    <p>Mapas offline, roteiros perfeitos e filtros exclusivos.</p>
+                    <button class="btn btn-primary btn-full">Assinar</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Custom JS -->
+    <script src="~/js/app.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

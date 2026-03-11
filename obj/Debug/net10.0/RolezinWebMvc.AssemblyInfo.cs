@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RolezinWebMvc")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+914dac472f7df7ab7c4c48971e5b46453c9e0b7f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6ce63f458629d5ae15c1e420f985f4b38e31c10e")]
 [assembly: System.Reflection.AssemblyProductAttribute("RolezinWebMvc")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RolezinWebMvc")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
